@@ -1,6 +1,6 @@
 name: auto_hyphenating_text
 description: A text widget that automatically adds hyphenation. It was designed as a drop-in replacement for the default text widget.
-version: 0.3.2
+version: 0.3.3
 homepage: https://github.com/impure/auto_hyphenating_text
 
 screenshots:
@@ -15,7 +15,7 @@ dependencies:
   flutter:
     sdk: flutter
   hyphenator_impure: ^0.1.1
-  material_ui: any
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

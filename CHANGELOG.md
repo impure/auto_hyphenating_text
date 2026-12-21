@@ -1,3 +1,9 @@
+## 0.3.3
+
+- Fix another ellipsis issue
+- Fix an issue with words not being able to be hyphenated multiple times
+- Updated to the material_ui package
+
 ## 0.3.2
 
 - Fixed an issue where ellipsis would cause unnecessary hyphenation (#24)
