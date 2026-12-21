@@ -107,12 +107,16 @@ class AutoHyphenatingText extends StatelessWidget {
     }
 
     int? getLastSyllableIndex(List<String> syllables, double availableSpace, TextStyle? effectiveTextStyle, int lines) {
+      if (syllables.length <= 1) {
+        return null;
+      }
+
       if (getTextWidth(mergeSyllablesFront(syllables, 0, allowHyphen: allowHyphenation(lines)), effectiveTextStyle, textDirection, scaler) > availableSpace) {
         return null;
       }
 
       int lowerBound = 0;
-      int upperBound = syllables.length;
+      int upperBound = syllables.length - 1;
 
       while (lowerBound != upperBound - 1) {
         int testIndex = ((lowerBound + upperBound) * 0.5).floor();
@@ -208,7 +212,7 @@ class AutoHyphenatingText extends StatelessWidget {
         }
 
         final isLast = words.length - 1 == i;
-        if (currentLineSpaceUsed + wordWidth < constraints.maxWidth - (isLast ? 0 : endBuffer)) {
+        if (currentLineSpaceUsed + wordWidth <= constraints.maxWidth - (isLast ? 0 : endBuffer)) {
           texts.add(TextSpan(text: words[i]));
           currentLineSpaceUsed += wordWidth;
           insertforcedNewLine();

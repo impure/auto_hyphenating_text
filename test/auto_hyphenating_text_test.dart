@@ -223,6 +223,23 @@ void main() async {
 			expect(getText(), "Carbohydrates");
 		});
 
+		testWidgets("Ellipsis problem 2", (WidgetTester tester) async {
+
+			// No soft hyphen character, hyphenates normally
+			await tester.pumpWidget(
+				const MaterialApp(
+					home: OverflowBox(
+						maxWidth: 1008,
+						child: AutoHyphenatingText(
+							"Stromeinspeisadzähler",
+							overflow: TextOverflow.ellipsis,
+						),
+					),
+				),
+			);
+			expect(getText(), "Stromeinspeisadzähler");
+		});
+
 		testWidgets("Soft hyphenation", (WidgetTester tester) async {
 
 			// No soft hyphen character, hyphenates normally
