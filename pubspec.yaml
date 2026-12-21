@@ -15,6 +15,7 @@ dependencies:
   flutter:
     sdk: flutter
   hyphenator_impure: ^0.1.1
+  material_ui: any
 
 dev_dependencies:
   flutter_test:
